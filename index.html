@@ -4,595 +4,540 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Internationale Konflikte – Welche Rolle spielt die NATO?</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg: #08101e;
-    --card: rgba(14, 26, 46, 0.84);
-    --border: rgba(86, 130, 186, 0.36);
-    --white: #f5f5f0;
-    --muted: #b0c0d6;
-    --cyan: #38bdf8;
-    --red: #ef4444;
-    --amber: #f59e0b;
-    --green: #34d399;
-    --serif: Georgia, 'Times New Roman', serif;
-    --sans: 'Bahnschrift', 'Segoe UI', system-ui, sans-serif;
-    --mono: 'Consolas', 'Courier New', monospace;
+    --navy: #071222;
+    --white: #f5f7fa;
+    --muted: rgba(245, 247, 250, 0.72);
+    --soft: rgba(245, 247, 250, 0.45);
+    --gold: #f6c564;
+    --crimson: #e05a5a;
+    --hair: rgba(245, 247, 250, 0.14);
+    --head: 'Plus Jakarta Sans', 'Bahnschrift', 'Segoe UI', system-ui, sans-serif;
+    --body: 'Inter', 'Segoe UI', system-ui, sans-serif;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html, body {
     width: 100%; height: 100%; overflow: hidden;
-    background: #050a14; color: var(--white); font-family: var(--sans);
-    user-select: none;
+    background: #040a14; color: var(--white);
+    font-family: var(--body); user-select: none;
+    -webkit-font-smoothing: antialiased;
   }
   .stage {
-    position: relative; width: 100vw; height: 100vh;
+    width: 100vw; height: 100vh;
     display: flex; align-items: center; justify-content: center;
-    background: #050a14;
+    background: #040a14;
   }
   .deck {
     position: relative;
     width: min(100vw, calc(100vh * 16 / 9));
     height: min(100vh, calc(100vw * 9 / 16));
-    overflow: hidden;
-    box-shadow: 0 30px 90px rgba(0,0,0,0.85);
-    background: var(--bg);
+    overflow: hidden; background: var(--navy);
+    box-shadow: 0 32px 96px rgba(0,0,0,0.85);
+  }
+  /* Ultra-thin 2px gold progress bar */
+  .progress {
+    position: absolute; top: 0; left: 0; height: 2.5px;
+    background: var(--gold); z-index: 30;
+    transition: width 0.5s cubic-bezier(.22,1,.36,1);
+    box-shadow: 0 0 12px rgba(246,197,100,0.55);
   }
   .slide {
     position: absolute; inset: 0;
     opacity: 0; pointer-events: none;
-    transform: translateX(36px) scale(0.985);
-    transition: opacity 0.65s cubic-bezier(.22,1,.36,1), transform 0.65s cubic-bezier(.22,1,.36,1);
-    padding: 3.6% 4.8% 5.2%;
+    transform: translateY(14px);
+    transition: opacity 0.55s cubic-bezier(.22,1,.36,1), transform 0.55s cubic-bezier(.22,1,.36,1);
+    padding: 4.5% 5.6% 6.2%;
     display: flex; flex-direction: column;
   }
   .slide.active {
     opacity: 1; pointer-events: auto;
-    transform: translateX(0) scale(1);
-    z-index: 5;
+    transform: translateY(0); z-index: 5;
   }
-  .slide.prev {
-    opacity: 0; transform: translateX(-36px) scale(0.985);
-  }
-  .bg-img {
+  /* Crisp, UNBLURRED full-bleed photography */
+  .photo-bg {
     position: absolute; inset: 0; width: 100%; height: 100%;
-    object-fit: cover; z-index: -2;
-    transform: scale(1.0);
-    transition: transform 9s ease-out;
+    object-fit: cover; z-index: -3;
+    transform: scale(1.04);
+    transition: transform 7.5s ease-out;
   }
-  .slide.active .bg-img {
-    transform: scale(1.06);
-  }
-  .top-bar {
-    position: absolute; top: 0; left: 0; right: 0; height: 4px;
-    background: linear-gradient(90deg, var(--cyan), var(--red));
-    z-index: 10;
-  }
-  /* Staggered reveal animations */
-  .anim {
-    opacity: 0; transform: translateY(22px);
-    transition: opacity 0.55s cubic-bezier(.22,1,.36,1), transform 0.55s cubic-bezier(.22,1,.36,1);
-  }
-  .slide.active .anim { opacity: 1; transform: translateY(0); }
-  .d1 { transition-delay: 0.08s; }
-  .d2 { transition-delay: 0.22s; }
-  .d3 { transition-delay: 0.36s; }
-  .d4 { transition-delay: 0.50s; }
-  .d5 { transition-delay: 0.64s; }
-  .d6 { transition-delay: 0.78s; }
+  .slide.active .photo-bg { transform: scale(1.0); }
 
-  .pill {
-    display: inline-block; align-self: flex-start;
-    font-family: var(--mono); font-size: clamp(10px, 0.95vw, 14px); font-weight: 700;
-    letter-spacing: 0.12em; padding: 0.35em 1.05em; border-radius: 999px;
-    background: rgba(10, 22, 42, 0.88); border: 1.5px solid var(--cyan); color: var(--cyan);
+  /* Signature smooth left-to-right dark gradient scrim */
+  .scrim {
+    position: absolute; inset: 0; z-index: -2;
+    background: linear-gradient(90deg,
+      #071222 0%,
+      rgba(7,18,34,0.98) 38%,
+      rgba(7,18,34,0.84) 53%,
+      rgba(7,18,34,0.26) 74%,
+      rgba(7,18,34,0.04) 100%);
+  }
+  .scrim.hero {
+    background: linear-gradient(90deg,
+      #071222 0%,
+      rgba(7,18,34,0.95) 33%,
+      rgba(7,18,34,0.62) 52%,
+      rgba(7,18,34,0.14) 74%,
+      rgba(7,18,34,0.02) 100%);
+  }
+  .scrim.map-fade {
+    background:
+      linear-gradient(90deg, #071222 0%, #071222 43%, rgba(7,18,34,0.82) 54%, rgba(7,18,34,0.12) 72%, rgba(7,18,34,0.0) 100%),
+      linear-gradient(180deg, rgba(7,18,34,0.75) 0%, rgba(7,18,34,0) 18%, rgba(7,18,34,0) 84%, rgba(7,18,34,0.88) 100%);
+  }
+  .scrim.debate {
+    background:
+      linear-gradient(90deg, #071222 0%, rgba(7,18,34,0.94) 40%, rgba(7,18,34,0.65) 68%, rgba(7,18,34,0.25) 100%),
+      linear-gradient(180deg, rgba(7,18,34,0.35) 0%, rgba(7,18,34,0.25) 45%, rgba(7,18,34,0.92) 86%, #071222 100%);
+  }
+  .solid-glow {
+    position: absolute; inset: 0; z-index: -2;
+    background: radial-gradient(circle at 85% 15%, rgba(30,62,108,0.28) 0%, #071222 60%);
+  }
+  .compass-wm {
+    position: absolute; right: -6%; top: 50%; transform: translateY(-50%);
+    width: 44%; height: auto; z-index: -1; pointer-events: none;
+  }
+
+  /* Staggered text entrance */
+  .st {
+    opacity: 0; transform: translateY(16px);
+    transition: opacity 0.52s cubic-bezier(.22,1,.36,1), transform 0.52s cubic-bezier(.22,1,.36,1);
+  }
+  .slide.active .st { opacity: 1; transform: translateY(0); }
+  .d1 { transition-delay: 0.06s; }
+  .d2 { transition-delay: 0.16s; }
+  .d3 { transition-delay: 0.26s; }
+  .d4 { transition-delay: 0.36s; }
+  .d5 { transition-delay: 0.46s; }
+  .d6 { transition-delay: 0.56s; }
+
+  /* Editorial Typography */
+  .kicker {
+    font-family: var(--head); font-size: clamp(10px, 0.95vw, 14px);
+    font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 0.75%;
+  }
+  h1 {
+    font-family: var(--head); font-weight: 800;
+    font-size: clamp(24px, 3.1vw, 50px); line-height: 1.1;
+    letter-spacing: -0.025em; margin-bottom: 2.2%;
+  }
+  .hero-kicker {
+    font-family: var(--head); font-weight: 700;
+    font-size: clamp(16px, 1.85vw, 28px); color: var(--gold);
     margin-bottom: 1.2%;
   }
-  .pill.red { border-color: var(--red); color: var(--red); }
-  .pill.amber { border-color: var(--amber); color: var(--amber); }
+  .hero-h1 {
+    font-family: var(--head); font-weight: 800;
+    font-size: clamp(38px, 5.2vw, 80px); line-height: 1.03;
+    letter-spacing: -0.03em; max-width: 52%;
+  }
+  .gold-rule {
+    width: 72px; height: 3.5px; background: var(--gold);
+    margin: 2.6% 0 2.0%;
+    transform-origin: left; transform: scaleX(0);
+    transition: transform 0.6s cubic-bezier(.22,1,.36,1) 0.25s;
+  }
+  .slide.active .gold-rule { transform: scaleX(1); }
+  .hero-sub {
+    font-size: clamp(14px, 1.45vw, 22px); line-height: 1.45;
+    color: var(--muted); max-width: 44%;
+  }
 
-  h1 {
-    font-family: var(--serif); font-weight: 700;
-    font-size: clamp(24px, 3.1vw, 48px); line-height: 1.12;
-    letter-spacing: -0.01em; margin-bottom: 2.2%;
-    text-shadow: 0 4px 24px rgba(0,0,0,0.6);
+  .col-left { width: 47%; display: flex; flex-direction: column; }
+  .kpi-row { display: flex; align-items: baseline; gap: 18px; margin-bottom: 2.2%; }
+  .kpi {
+    font-family: var(--head); font-weight: 800;
+    font-size: clamp(42px, 5.6vw, 88px); line-height: 0.95;
+    letter-spacing: -0.03em; color: var(--gold);
+    font-variant-numeric: tabular-nums;
   }
-  .hero-title {
-    font-family: var(--serif); font-weight: 700;
-    font-size: clamp(34px, 4.4vw, 68px); line-height: 1.07;
-    max-width: 58%; margin-top: 1.5%;
-    text-shadow: 0 8px 34px rgba(0,0,0,0.75);
+  .kpi-sm {
+    font-family: var(--head); font-weight: 800;
+    font-size: clamp(36px, 4.6vw, 72px); line-height: 1.0;
+    letter-spacing: -0.03em; color: var(--gold);
+    font-variant-numeric: tabular-nums;
   }
-  .accent-bar {
-    width: 110px; height: 5px; background: var(--red); margin: 2.4% 0;
-    box-shadow: 0 0 18px rgba(239,68,68,0.6);
+  .kpi-meta {
+    font-size: clamp(13px, 1.25vw, 19px); color: var(--white); font-weight: 600; line-height: 1.35;
   }
-  .card {
-    background: var(--card);
-    backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 1.6% 2.0%;
-    position: relative;
-    box-shadow: 0 12px 32px rgba(0,0,0,0.38);
-  }
-  .card.l-cyan { border-left: 4px solid var(--cyan); }
-  .card.l-red { border-left: 4px solid var(--red); }
-  .card.l-amber { border-left: 4px solid var(--amber); }
-  .card.l-green { border-left: 4px solid var(--green); }
+  .kpi-meta span { display: block; font-weight: 400; color: var(--muted); font-size: 0.85em; }
 
-  .tag-sm {
-    font-family: var(--mono); font-size: clamp(9.5px, 0.88vw, 13px);
-    font-weight: 700; letter-spacing: 0.08em; margin-bottom: 0.55em;
-  }
-  .c-cyan { color: var(--cyan); }
-  .c-red { color: var(--red); }
-  .c-amber { color: var(--amber); }
-  .c-green { color: var(--green); }
+  .hair { width: 100%; height: 1px; background: var(--hair); margin: 1.8% 0; }
+  .hair.gold { background: rgba(246,197,100,0.42); }
 
-  .serif-sub {
-    font-family: var(--serif); font-size: clamp(14px, 1.45vw, 23px); font-weight: 700; margin-bottom: 0.35em;
+  /* Clean boxless Agenda & Sources */
+  .list-clean { display: flex; flex-direction: column; width: 47%; flex: 1; justify-content: center; }
+  .list-clean.wide { width: 88%; }
+  .row-item {
+    display: flex; align-items: baseline; gap: 20px;
+    padding: 1.45% 0; border-bottom: 1px solid var(--hair);
   }
-  .bullets {
-    list-style: none; font-size: clamp(12px, 1.18vw, 19px); line-height: 1.42; color: var(--white);
+  .row-item:last-child { border-bottom: none; }
+  .row-num {
+    font-family: var(--head); font-weight: 800;
+    font-size: clamp(15px, 1.45vw, 22px); color: var(--gold);
+    min-width: 2.1em; font-variant-numeric: tabular-nums;
   }
-  .bullets li { margin-bottom: 0.38em; padding-left: 1.1em; position: relative; }
-  .bullets li::before { content: "▸"; position: absolute; left: 0; color: var(--cyan); }
-  .bullets.red li::before { color: var(--red); }
-  .bullets.green li::before { color: var(--green); }
-  .bullets.amber li::before { color: var(--amber); }
+  .row-title {
+    font-family: var(--head); font-weight: 700;
+    font-size: clamp(15px, 1.45vw, 22px); color: var(--white);
+  }
+  .row-sub {
+    font-size: clamp(11px, 0.98vw, 15px); color: var(--muted); margin-top: 2px;
+  }
 
-  .big-num {
-    font-family: var(--sans); font-size: clamp(32px, 3.8vw, 60px);
-    font-weight: 800; line-height: 1.0; margin-bottom: 0.15em;
+  /* Boxless editorial feature points */
+  .pts { display: flex; flex-direction: column; gap: 1.65vh; margin-top: 1.2%; }
+  .pt {
+    padding-left: 16px; border-left: 2.5px solid var(--gold);
   }
-  .photo-frame {
-    width: 100%; height: 100%; object-fit: cover;
-    border-radius: 10px; border: 1.5px solid rgba(56,189,248,0.45);
-    box-shadow: 0 16px 40px rgba(0,0,0,0.55);
+  .pt.red { border-left-color: var(--crimson); }
+  .pt-h {
+    font-family: var(--head); font-weight: 700;
+    font-size: clamp(14px, 1.3vw, 20px); color: var(--white); margin-bottom: 2px;
   }
-  .photo-frame.red-b { border-color: rgba(239,68,68,0.65); }
-  .photo-frame.amber-b { border-color: rgba(245,158,11,0.65); }
-  .cap {
-    font-family: var(--mono); font-size: clamp(8px, 0.72vw, 11px);
-    color: var(--muted); margin-top: 4px; opacity: 0.85;
+  .pt-h.gold { color: var(--gold); }
+  .pt-h.red { color: var(--crimson); }
+  .pt-b {
+    font-size: clamp(12px, 1.1vw, 17px); line-height: 1.42; color: var(--muted);
   }
-  .footer {
-    position: absolute; bottom: 1.5%; left: 4.8%; right: 4.8%;
-    display: flex; justify-content: space-between; align-items: center;
-    font-family: var(--mono); font-size: clamp(9px, 0.8vw, 12px);
-    color: var(--muted); border-top: 1px solid rgba(180,210,245,0.18);
-    padding-top: 0.65%;
-  }
-  .grid-2 { display: grid; grid-template-columns: 1.18fr 0.82fr; gap: 2.2%; flex: 1; min-height: 0; }
-  .grid-2-eq { display: grid; grid-template-columns: 1fr 1fr; gap: 2.2%; flex: 1; min-height: 0; }
-  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2%; }
-  .stack { display: flex; flex-direction: column; gap: 1.6%; min-height: 0; }
 
-  /* Interactive Poll Controls on Slide 8 */
-  .poll-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.8%; margin-top: 1.8%; }
-  .poll-btn {
-    cursor: pointer; border-radius: 10px; padding: 1.2% 1.6%;
-    background: rgba(15, 31, 56, 0.92); border: 1.5px solid var(--border);
-    color: var(--white); text-align: left; transition: transform 0.15s, border-color 0.2s;
-  }
-  .poll-btn:hover { transform: translateY(-2px); border-color: var(--cyan); }
-  .poll-bar-wrap { width: 100%; height: 8px; background: rgba(255,255,255,0.12); border-radius: 99px; margin-top: 8px; overflow: hidden; }
-  .poll-bar { height: 100%; width: 0%; transition: width 0.4s ease; border-radius: 99px; }
+  /* Polen vs Ukraine clean flags */
+  .flag-head { display: flex; align-items: center; gap: 14px; margin-bottom: 1.2%; }
+  .flag { width: clamp(32px, 3vw, 46px); height: auto; border-radius: 3px; box-shadow: 0 4px 12px rgba(0,0,0,0.45); }
+  .flag-title { font-family: var(--head); font-weight: 800; font-size: clamp(17px, 1.65vw, 26px); }
+  .flag-title.gold { color: var(--gold); }
+  .flag-title.red { color: var(--crimson); }
+  .clean-ul { list-style: none; font-size: clamp(12.5px, 1.15vw, 18px); line-height: 1.48; color: var(--white); }
+  .clean-ul li { padding-left: 1.1em; position: relative; margin-bottom: 0.45em; }
+  .clean-ul li::before { content: "–"; position: absolute; left: 0; color: var(--gold); font-weight: 700; }
+  .clean-ul.red li::before { color: var(--crimson); }
 
-  /* Controls HUD */
-  .hud {
-    position: fixed; top: 14px; right: 22px; z-index: 99;
-    display: flex; gap: 8px; opacity: 0.45; transition: opacity 0.2s;
+  /* Slide 7 Editorial 2-Column Spread */
+  .spread {
+    display: grid; grid-template-columns: 1fr 1px 1fr; gap: 4.5%;
+    flex: 1; align-items: start; margin-top: 2.2%;
   }
-  .hud:hover { opacity: 1; }
-  .hud button {
-    background: rgba(10,18,34,0.88); color: var(--white);
-    border: 1px solid var(--border); border-radius: 8px;
-    padding: 6px 12px; font-family: var(--mono); font-size: 12px; cursor: pointer;
+  .v-axis {
+    width: 1px; height: 100%; background: rgba(246,197,100,0.35);
+    transform-origin: top; transform: scaleY(0);
+    transition: transform 0.7s cubic-bezier(.22,1,.36,1) 0.25s;
   }
-  .hud button:hover { border-color: var(--cyan); color: var(--cyan); }
+  .slide.active .v-axis { transform: scaleY(1); }
+  .col-h {
+    font-family: var(--head); font-weight: 800;
+    font-size: clamp(18px, 1.8vw, 28px); margin-bottom: 4%;
+  }
+  .col-h.gold { color: var(--gold); }
+  .col-h.red { color: var(--crimson); }
+
+  /* Slide 8 Clean Open Debate & 2-Camp Live Poll */
+  .debate-q {
+    font-family: var(--head); font-weight: 800;
+    font-size: clamp(26px, 3.3vw, 52px); line-height: 1.14;
+    letter-spacing: -0.025em; max-width: 78%; margin: 1.6% 0 3.2%;
+  }
+  .debate-q em { font-style: normal; color: var(--gold); }
+  .debate-q em.b { color: var(--crimson); }
+  .poll-row {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 4.5%;
+    max-width: 82%; margin-top: auto; margin-bottom: 1.5%;
+  }
+  .poll-col {
+    cursor: pointer; padding-top: 14px;
+    border-top: 3px solid var(--gold);
+    transition: opacity 0.2s, transform 0.15s;
+  }
+  .poll-col.b { border-top-color: var(--crimson); }
+  .poll-col:hover { transform: translateY(-2px); }
+  .poll-top { display: flex; justify-content: space-between; align-items: baseline; }
+  .poll-lbl { font-family: var(--head); font-weight: 800; font-size: clamp(12px, 1.05vw, 16px); letter-spacing: 0.08em; }
+  .poll-cnt { font-family: var(--head); font-weight: 800; font-size: clamp(18px, 1.8vw, 28px); font-variant-numeric: tabular-nums; }
+  .poll-txt { font-size: clamp(13px, 1.2vw, 18px); color: var(--white); margin: 4px 0 10px; }
+  .poll-track { width: 100%; height: 4px; background: rgba(245,247,250,0.16); overflow: hidden; }
+  .poll-fill { height: 100%; width: 0%; transition: width 0.35s cubic-bezier(.22,1,.36,1); }
+  .reset-link {
+    background: none; border: none; color: var(--soft); cursor: pointer;
+    font-family: var(--body); font-size: clamp(10px, 0.85vw, 13px);
+    align-self: flex-start; margin-top: 4px; text-decoration: underline;
+  }
+  .reset-link:hover { color: var(--white); }
+
+  /* Sources links */
+  .src-link {
+    color: var(--white); text-decoration: none;
+    border-bottom: 1px solid transparent; padding-bottom: 2px;
+    font-size: clamp(13px, 1.2vw, 19px); transition: color 0.15s, border-color 0.15s;
+  }
+  .src-link:hover { color: var(--gold); border-bottom-color: var(--gold); }
+
+  /* Unified clean bottom bar (ZERO overlap!) */
+  .chrome {
+    position: absolute; bottom: 0; left: 0; right: 0; height: 48px;
+    padding: 0 5.6%; z-index: 25;
+    display: flex; align-items: center; justify-content: space-between;
+    border-top: 1px solid rgba(245,247,250,0.10);
+    background: linear-gradient(180deg, rgba(7,18,34,0) 0%, rgba(7,18,34,0.72) 100%);
+    font-size: clamp(10px, 0.85vw, 13px); color: var(--soft);
+  }
+  .chrome-right { display: flex; align-items: center; gap: 14px; }
+  .page-ind { font-family: var(--head); font-weight: 700; color: var(--gold); font-variant-numeric: tabular-nums; }
+  .nav-btn {
+    background: none; border: 1px solid rgba(245,247,250,0.18); color: var(--white);
+    width: 28px; height: 26px; border-radius: 6px; cursor: pointer;
+    font-size: 13px; display: inline-flex; align-items: center; justify-content: center;
+    opacity: 0.55; transition: opacity 0.2s, border-color 0.2s, color 0.2s;
+  }
+  .nav-btn:hover { opacity: 1; border-color: var(--gold); color: var(--gold); }
 </style>
 </head>
 <body>
 <div class="stage">
 <div class="deck" id="deck">
-  <div class="top-bar"></div>
+  <div class="progress" id="progress" style="width: 11.11%;"></div>
 
-  <!-- SLIDE 1: HERO -->
+  <!-- SLIDE 1: TITELFOLIE -->
   <section class="slide active" data-slide="1">
-    <img class="bg-img" src="assets/img_01.jpg" alt="NATO Allied Fleet">
-    <div style="margin-top: 7%; max-width: 64%;">
-      <div class="pill red anim d1">GEOPOLITIK-DOSSIER // NATO</div>
-      <div class="hero-title anim d2">Internationale<br>Konflikte –<br>Welche Rolle<br>spielt die NATO?</div>
-      <div class="accent-bar anim d3"></div>
-      <div class="card l-cyan anim d4" style="margin-top: 2%;">
-        <div class="tag-sm c-cyan">32 STAATEN &nbsp;·&nbsp; ~1 MRD. MENSCHEN &nbsp;·&nbsp; &lt; 15 MIN. ALARMSTART &nbsp;·&nbsp; 98 % INTERNET AM MEERESBODEN</div>
-        <div style="font-size: clamp(14px, 1.35vw, 21px);">Schutzschild für den Frieden – oder Auslöser neuer Spannungen?</div>
-      </div>
-    </div>
-    <div class="footer">
-      <span>TASTEN ← / → ODER KLICK · F = VOLLBILD</span>
-      <span>Foto: NATO Allied Fleet (Wikimedia Commons) · 01 / 09</span>
+    <img class="photo-bg" src="https://cdn.jsdelivr.net/gh/BogdanARKO/nato-praesentation@main/assets/v2_fleet.jpg" alt="NATO Allied Fleet">
+    <div class="scrim hero"></div>
+    <div style="margin: auto 0;">
+      <div class="hero-kicker st d1">Internationale Konflikte</div>
+      <div class="hero-h1 st d2">Welche Rolle<br>spielt die<br>NATO?</div>
+      <div class="gold-rule"></div>
+      <div class="hero-sub st d3">Schutzschild für den Frieden –<br>oder Faktor neuer Spannungen?</div>
     </div>
   </section>
 
   <!-- SLIDE 2: GLIEDERUNG -->
   <section class="slide" data-slide="2">
-    <img class="bg-img" src="assets/img_02.jpg" alt="Council Room">
-    <div class="pill anim d1">02 // ÜBERSICHT</div>
-    <h1 class="anim d1">Worum geht es heute?</h1>
-    <div class="grid-2" style="align-items: stretch;">
-      <div class="stack" style="justify-content: space-between;">
-        <div class="card l-cyan anim d2" style="display:flex; gap:16px; align-items:center;">
-          <div class="tag-sm c-cyan" style="font-size: clamp(18px,1.8vw,28px); margin:0;">01</div>
-          <div><div class="serif-sub" style="margin:0;">Spielregeln der Macht</div><div style="color:var(--muted); font-size:clamp(11px,1vw,15px);">32 Länder, Artikel 5 &amp; die Veto-Blockade</div></div>
-        </div>
-        <div class="card l-cyan anim d3" style="display:flex; gap:16px; align-items:center;">
-          <div class="tag-sm c-cyan" style="font-size: clamp(18px,1.8vw,28px); margin:0;">02</div>
-          <div><div class="serif-sub" style="margin:0;">Alarm in &lt; 15 Minuten</div><div style="color:var(--muted); font-size:clamp(11px,1vw,15px);">Air Policing, Schutzschild &amp; Artikel 4</div></div>
-        </div>
-        <div class="card l-cyan anim d4" style="display:flex; gap:16px; align-items:center;">
-          <div class="tag-sm c-cyan" style="font-size: clamp(18px,1.8vw,28px); margin:0;">03</div>
-          <div><div class="serif-sub" style="margin:0;">Unsichtbarer Krieg</div><div style="color:var(--muted); font-size:clamp(11px,1vw,15px);">98 % Internet am Meeresboden, Cyber &amp; Ostsee</div></div>
-        </div>
-        <div class="card l-red anim d5" style="display:flex; gap:16px; align-items:center;">
-          <div class="tag-sm c-red" style="font-size: clamp(18px,1.8vw,28px); margin:0;">04</div>
-          <div><div class="serif-sub" style="margin:0;">Brennpunkt Ukraine</div><div style="color:var(--muted); font-size:clamp(11px,1vw,15px);">Atom-Dilemma &amp; 1.340 km neue Grenze</div></div>
-        </div>
-        <div class="card l-red anim d6" style="display:flex; gap:16px; align-items:center;">
-          <div class="tag-sm c-red" style="font-size: clamp(18px,1.8vw,28px); margin:0;">05</div>
-          <div><div class="serif-sub" style="margin:0;">Milliarden-Streit &amp; Voting</div><div style="color:var(--muted); font-size:clamp(11px,1vw,15px);">Schulen vs. Rüstung + Eure Handzeichen!</div></div>
-        </div>
-      </div>
-      <div class="stack anim d4">
-        <div style="flex: 1.5; min-height: 0;"><img class="photo-frame" src="assets/img_03.jpg" alt="NATO Council Room"></div>
-        <div class="card l-amber" style="flex: 0.8;">
-          <div class="tag-sm c-amber">HIER WIRD ENTSCHIEDEN</div>
-          <ul class="bullets amber">
-            <li>Nordatlantikrat in Brüssel</li>
-            <li>Alle 32 Staaten an einem Tisch</li>
-            <li>Vortragsdauer: ca. 5–7 Minuten</li>
-          </ul>
-        </div>
-      </div>
+    <img class="photo-bg" src="https://cdn.jsdelivr.net/gh/BogdanARKO/nato-praesentation@main/assets/v2_council.jpg" alt="Nordatlantikrat Brüssel">
+    <div class="scrim"></div>
+    <div class="kicker st d1">Übersicht</div>
+    <h1 class="st d1">Gliederung</h1>
+    <div class="list-clean">
+      <div class="row-item st d1"><div class="row-num">01</div><div><div class="row-title">Was ist die NATO?</div><div class="row-sub">Gründung 1949, 32 Staaten, Artikel 5 &amp; Konsens</div></div></div>
+      <div class="row-item st d2"><div class="row-num">02</div><div><div class="row-title">Aufgaben &amp; Krisenreaktion</div><div class="row-sub">Air Policing (&lt; 15 Min.), Diplomatie &amp; Artikel 4</div></div></div>
+      <div class="row-item st d3"><div class="row-num">03</div><div><div class="row-title">Hybride Bedrohungen</div><div class="row-sub">Cyberangriffe, Desinformation &amp; Seekabel</div></div></div>
+      <div class="row-item st d4"><div class="row-num">04</div><div><div class="row-title">Polen vs. Ukraine &amp; Ostflanke</div><div class="row-sub">Warum kein direkter NATO-Einsatz?</div></div></div>
+      <div class="row-item st d5"><div class="row-num">05</div><div><div class="row-title">Stärken vs. Kritik</div><div class="row-sub">Schutzschild &amp; Debatte um Milliarden</div></div></div>
+      <div class="row-item st d6"><div class="row-num">06</div><div><div class="row-title">Fazit, Diskussion &amp; Quellen</div><div class="row-sub">Antwort auf die Leitfrage &amp; Eure Meinung</div></div></div>
     </div>
-    <div class="footer"><span>INTERNATIONALE KONFLIKTE // ROLLE DER NATO</span><span class="c-cyan">02 / 09</span></div>
   </section>
 
   <!-- SLIDE 3: WAS IST DIE NATO? -->
   <section class="slide" data-slide="3">
-    <img class="bg-img" src="assets/img_04.jpg" alt="NATO HQ">
-    <div class="pill anim d1">03 // GRUNDLAGEN</div>
-    <h1 class="anim d1">Was ist die NATO? – Spielregeln der Macht</h1>
-    <div class="grid-3" style="margin-bottom: 2%;">
-      <div class="card l-cyan anim d2">
-        <div class="big-num c-cyan" data-count="32">32</div>
-        <div class="tag-sm">MITGLIEDSTAATEN</div>
-        <div style="color:var(--muted); font-size:clamp(11px,1.02vw,16px);">Seit 1949 · schützt ~1 Mrd. Menschen in Europa &amp; Nordamerika</div>
+    <img class="photo-bg" src="https://cdn.jsdelivr.net/gh/BogdanARKO/nato-praesentation@main/assets/v2_summit.jpg" alt="NATO Gipfel">
+    <div class="scrim"></div>
+    <div class="kicker st d1">01 · Grundlagen</div>
+    <h1 class="st d1">Was ist die NATO?</h1>
+    <div class="col-left">
+      <div class="kpi-row st d2">
+        <div class="kpi">32</div>
+        <div class="kpi-meta">Mitgliedstaaten<span>Europa &amp; Nordamerika · rund 1 Mrd. Menschen</span></div>
       </div>
-      <div class="card l-amber anim d3">
-        <div class="big-num c-amber">1×</div>
-        <div class="tag-sm">ARTIKEL 5 GENUTZT</div>
-        <div style="color:var(--muted); font-size:clamp(11px,1.02vw,16px);">In 77 Jahren nur nach 9/11 (2001) – kein automatischer Krieg!</div>
-      </div>
-      <div class="card l-red anim d4">
-        <div class="big-num c-red">1</div>
-        <div class="tag-sm">LAND REICHT FÜR VETO</div>
-        <div style="color:var(--muted); font-size:clamp(11px,1.02vw,16px);">Konsensprinzip: Schweden wartete fast 2 Jahre auf Zustimmung</div>
+      <div class="hair gold st d2"></div>
+      <div class="pts">
+        <div class="pt st d3"><div class="pt-h gold">Gründung 1949</div><div class="pt-b">12 Staaten im Kalten Krieg · Deutschland seit 1955</div></div>
+        <div class="pt st d4"><div class="pt-h gold">Keine eigene Armee</div><div class="pt-b">Mitgliedstaaten stellen Truppen für gemeinsame Verteidigung</div></div>
+        <div class="pt st d5"><div class="pt-h gold">Artikel 5 (Bündnisfall)</div><div class="pt-b">Nur 1× seit 1949 (nach 9/11) – keine automatische Militärpflicht</div></div>
+        <div class="pt st d6"><div class="pt-h gold">Konsensprinzip (Veto)</div><div class="pt-b">Alle 32 müssen zustimmen – 1 Land blockiert (z. B. Schweden 2022–2024)</div></div>
       </div>
     </div>
-    <div class="grid-2-eq" style="align-items: stretch;">
-      <div class="card l-cyan anim d5">
-        <div class="tag-sm c-cyan">FAKTEN AUF EINEN BLICK</div>
-        <ul class="bullets">
-          <li>Keine eigene Armee – Mitgliedstaaten stellen Truppen</li>
-          <li>Artikel 5: „Angriff auf einen = Angriff auf alle“</li>
-          <li>Jedes Land entscheidet selbst, wie es hilft (bpb)</li>
-          <li>Bekannte Blockade: Türkei &amp; Ungarn bei Schweden</li>
-        </ul>
-      </div>
-      <div class="stack anim d6" style="gap:4px;">
-        <div style="flex:1; min-height:0;"><img class="photo-frame" src="assets/img_05.jpg" alt="NATO Summit Leaders"></div>
-        <div class="cap" style="text-align:right;">Foto: NATO-Gipfel der Staats- &amp; Regierungschefs (Wikimedia Commons)</div>
-      </div>
-    </div>
-    <div class="footer"><span>INTERNATIONALE KONFLIKTE // ROLLE DER NATO</span><span class="c-cyan">03 / 09</span></div>
   </section>
 
-  <!-- SLIDE 4: ALARM & SCHUTZSCHILD -->
+  <!-- SLIDE 4: AUFGABEN & KRISENREAKTION -->
   <section class="slide" data-slide="4">
-    <img class="bg-img" src="assets/img_06.jpg" alt="Eurofighter">
-    <div class="pill anim d1">04 // AUFGABEN &amp; REAKTION</div>
-    <h1 class="anim d1">Vom Alarm bis zum Schutzschild</h1>
-    <div class="grid-2" style="grid-template-columns: 0.94fr 1.06fr;">
-      <div class="stack anim d2">
-        <div style="position:relative; flex: 1.5; min-height: 0;">
-          <img class="photo-frame" src="assets/img_07.jpg" alt="Eurofighter Typhoon">
-          <div class="card l-red" style="position:absolute; left:14px; bottom:14px; padding:10px 16px; background:rgba(10,17,32,0.92);">
-            <div style="font-size:clamp(22px,2.3vw,34px); font-weight:800; color:var(--red); line-height:1;">&lt; 15 MIN.</div>
-            <div class="tag-sm" style="margin:2px 0 0;">Air Policing Alarmstart (24/7)</div>
-          </div>
-        </div>
-        <div class="card l-red anim d5" style="background:rgba(32,14,22,0.88);">
-          <div class="tag-sm c-red">ARTIKEL 4 – DER KRISEN-ALARM</div>
-          <div style="font-size:clamp(11.5px,1.08vw,16.5px);">Beratung aller 32 bei Bedrohung (z. B. Drohnen/Raketen nahe der Grenze)</div>
-        </div>
+    <img class="photo-bg" src="https://cdn.jsdelivr.net/gh/BogdanARKO/nato-praesentation@main/assets/v2_jet.jpg" alt="Eurofighter Air Policing">
+    <div class="scrim"></div>
+    <div class="kicker st d1">02 · Aufgaben &amp; Reaktion</div>
+    <h1 class="st d1">Abschreckung, Krisen &amp; Diplomatie</h1>
+    <div class="col-left">
+      <div class="st d2">
+        <div class="kpi-sm">&lt; 15 Min.</div>
+        <div class="kpi-meta" style="margin-top:4px;"><span>Air Policing · Alarmstart von Kampfjets rund um die Uhr</span></div>
       </div>
-      <div class="stack" style="justify-content: space-between;">
-        <div class="card l-cyan anim d3">
-          <div class="tag-sm c-cyan">01 // ABSCHRECKUNG &amp; AIR POLICING</div>
-          <div class="serif-sub">Schutz des Luftraums &amp; Bündnisgebiets</div>
-          <ul class="bullets">
-            <li>Kampfjets starten in unter 15 Min. bei Alarm</li>
-            <li>Ziel: Angreifer gar nicht erst angreifen lassen</li>
-          </ul>
-        </div>
-        <div class="card l-amber anim d4">
-          <div class="tag-sm c-amber">02 // KRISENMANAGEMENT</div>
-          <div class="serif-sub">Schnelle Eingreiftruppen bei Krisen</div>
-          <ul class="bullets amber">
-            <li>Stabilisierung von Konfliktregionen</li>
-            <li>Schutz von Zivilbevölkerung &amp; Seewegen</li>
-          </ul>
-        </div>
-        <div class="card l-green anim d5">
-          <div class="tag-sm c-green">03 // DIPLOMATIE &amp; PARTNER</div>
-          <div class="serif-sub">Nicht nur Militär – auch Gespräche</div>
-          <ul class="bullets green">
-            <li>Enge Zusammenarbeit mit UN &amp; EU</li>
-            <li>Dialog mit Partnerstaaten gegen Eskalation</li>
-          </ul>
-        </div>
+      <div class="hair gold st d2"></div>
+      <div class="pts">
+        <div class="pt st d3"><div class="pt-h">Abschreckung &amp; Schutz</div><div class="pt-b">Luftraum &amp; Bündnisgebiet sichern – Angreifer abschrecken</div></div>
+        <div class="pt st d4"><div class="pt-h">Krisenmanagement &amp; Diplomatie</div><div class="pt-b">Schnelle Eingreiftruppen · enge Kooperation mit UN &amp; EU</div></div>
+        <div class="pt red st d5"><div class="pt-h red">Artikel 4 – Der Krisen-Alarm</div><div class="pt-b">Sofortige Beratung aller 32 bei Bedrohung (z. B. Luftraumverletzungen an der Ostflanke)</div></div>
       </div>
     </div>
-    <div class="footer"><span>INTERNATIONALE KONFLIKTE // ROLLE DER NATO</span><span class="c-cyan">04 / 09</span></div>
   </section>
 
-  <!-- SLIDE 5: UNSICHTBARER KRIEG -->
+  <!-- SLIDE 5: HYBRIDE BEDROHUNGEN -->
   <section class="slide" data-slide="5">
-    <img class="bg-img" src="assets/img_08.jpg" alt="Baltic Sea">
-    <div class="pill anim d1">05 // MODERNE KONFLIKTE</div>
-    <h1 class="anim d1">Unsichtbarer Krieg: Cyber, Seekabel &amp; Global</h1>
-    <div class="grid-2" style="grid-template-columns: 1.08fr 0.92fr;">
-      <div class="stack" style="justify-content: space-between;">
-        <div class="card l-cyan anim d2" style="display:flex; gap:18px; align-items:center;">
-          <div class="big-num c-cyan" data-count="98" data-suffix=" %" style="min-width:34%;">98 %</div>
-          <div>
-            <div class="tag-sm">DES WELT-INTERNETS AM MEERESBODEN</div>
-            <ul class="bullets">
-              <li>Seekabel tragen WhatsApp, Bankdaten &amp; Netz</li>
-              <li>Ostsee-Sabotage → Mission „Baltic Sentry“</li>
-            </ul>
-          </div>
-        </div>
-        <div class="card l-red anim d3">
-          <div class="tag-sm c-red">CYBER &amp; FAKE NEWS // ARTIKEL 5 DIGITAL</div>
-          <ul class="bullets red">
-            <li>Hackerangriffe auf Stromnetze, Kliniken &amp; Wahlen</li>
-            <li>Schwere Cyberangriffe können Artikel 5 auslösen!</li>
-          </ul>
-        </div>
-        <div class="card l-amber anim d4">
-          <div class="tag-sm c-amber">NAHOST &amp; INDOPAZIFIK // GLOBALE KRISEN</div>
-          <ul class="bullets amber">
-            <li>Naher Osten: Diplomatie &amp; Training (keine Kriegspartei)</li>
-            <li>Indopazifik: Partner Japan, Südkorea &amp; Australien</li>
-          </ul>
-        </div>
+    <img class="photo-bg" src="https://cdn.jsdelivr.net/gh/BogdanARKO/nato-praesentation@main/assets/v2_frigate.jpg" alt="Deutsche Fregatte Ostsee">
+    <div class="scrim"></div>
+    <div class="kicker st d1">03 · Moderne Konflikte</div>
+    <h1 class="st d1">Hybride Bedrohungen: Cyber &amp; Seekabel</h1>
+    <div class="col-left">
+      <div class="st d2">
+        <div class="kpi-sm">&gt; 95 %</div>
+        <div class="kpi-meta" style="margin-top:4px;"><span>des internationalen Datenverkehrs laufen durch Seekabel</span></div>
       </div>
-      <div class="stack anim d3">
-        <div style="flex:1.9; min-height:0;"><img class="photo-frame" src="assets/img_09.jpg" alt="Undersea Cable & Cyber Defense"></div>
-        <div style="display:grid; grid-template-columns: 1fr 1fr; gap:10px; flex:0.7; min-height:0;">
-          <img class="photo-frame amber-b" src="assets/img_10.jpg" alt="German Frigate Baltic">
-          <div class="card l-amber" style="display:flex; align-items:center;">
-            <div class="tag-sm" style="margin:0; color:var(--muted); line-height:1.4;">ECHTE PATROUILLE:<br>Deutsche Fregatte in der Ostsee (Wikimedia)</div>
-          </div>
-        </div>
+      <div class="hair gold st d2"></div>
+      <div class="pts">
+        <div class="pt st d3"><div class="pt-h">Ostsee-Schutz („Baltic Sentry“)</div><div class="pt-b">Schiffe &amp; Drohnen schützen Internet-, Energie- &amp; Bankleitungen am Meeresboden</div></div>
+        <div class="pt st d4"><div class="pt-h">Cyberangriffe &amp; Desinformation</div><div class="pt-b">Ziele: Stromnetze, Kliniken, Behörden &amp; Wahlen – Artikel 5 gilt auch digital</div></div>
+        <div class="pt st d5"><div class="pt-h">Warum „hybrid“?</div><div class="pt-b">Angriffe unterhalb der Kriegsschwelle – oft verdeckt und schwer zuordenbar</div></div>
       </div>
     </div>
-    <div class="footer"><span>INTERNATIONALE KONFLIKTE // ROLLE DER NATO</span><span class="c-cyan">05 / 09</span></div>
   </section>
 
-  <!-- SLIDE 6: UKRAINE & OSTFLANKE -->
+  <!-- SLIDE 6: POLEN VS. UKRAINE & OSTFLANKE -->
   <section class="slide" data-slide="6">
-    <img class="bg-img" src="assets/img_11.jpg" alt="NATO Tank Eastern Flank">
-    <div class="pill red anim d1">06 // BRENNPUNKT OSTFLANKE</div>
-    <h1 class="anim d1">Ukraine: Warum greift die NATO nicht direkt ein?</h1>
-    <div class="grid-2" style="grid-template-columns: 1.08fr 0.92fr;">
-      <div class="stack" style="justify-content: space-between;">
-        <div class="card l-red anim d2">
-          <div class="tag-sm c-red">DAS ATOM-DILEMMA</div>
-          <ul class="bullets red">
-            <li>Ukraine kein Mitglied (kein Artikel 5)</li>
-            <li>Direkter Kampf NATO vs. Russland = Risiko 3. Weltkrieg</li>
-          </ul>
-        </div>
-        <div class="card l-cyan anim d3">
-          <div class="tag-sm c-cyan">TROTZDEM MASSIVE HILFE</div>
-          <ul class="bullets">
-            <li>Mitglieder liefern Panzer, Luftabwehr &amp; Training</li>
-          </ul>
-        </div>
-        <div class="card l-amber anim d4">
-          <div class="tag-sm c-amber"><span data-count="1340" data-dot="1">1.340</span> KM NEUE NATO-GRENZE</div>
-          <ul class="bullets amber">
-            <li>Finnland (2023) &amp; Schweden (2024) → „NATO-Meer Ostsee“</li>
-          </ul>
-        </div>
-        <div class="card l-green anim d5">
-          <div class="tag-sm c-green">SCHUTZSCHILD OSTFLANKE</div>
-          <ul class="bullets green">
-            <li>8 multinationale Kampfverbände direkt an der Ostgrenze</li>
-          </ul>
-        </div>
+    <img class="photo-bg" src="https://cdn.jsdelivr.net/gh/BogdanARKO/nato-praesentation@main/assets/v2_map.jpg" alt="Karte Nord- und Osteuropa">
+    <div class="scrim map-fade"></div>
+    <div class="kicker st d1">04 · Fallbeispiel Ukraine &amp; Ostflanke</div>
+    <h1 class="st d1">Polen vs. Ukraine: Warum kein direkter Einsatz?</h1>
+    <div class="col-left" style="width: 46%;">
+      <div class="st d2">
+        <div class="flag-head"><svg class="flag" viewBox="0 0 3 2" aria-label="Polen"><rect width="3" height="1" fill="#ffffff"/><rect y="1" width="3" height="1" fill="#dc143c"/></svg><div class="flag-title gold">Polen · NATO-Mitglied</div></div>
+        <ul class="clean-ul">
+          <li>Artikel 5 gilt → kollektive Beistandspflicht</li>
+          <li>NATO-Truppen &amp; Luftabwehr direkt vor Ort</li>
+        </ul>
       </div>
-      <div class="stack anim d3">
-        <div style="flex:1.85; min-height:0;"><img class="photo-frame red-b" src="assets/img_12.jpg" alt="Eastern Flank Map"></div>
-        <div style="display:grid; grid-template-columns: 1.2fr 0.8fr; gap:10px; flex:0.8; min-height:0;">
-          <img class="photo-frame" src="assets/img_13.jpg" alt="NATO Battlegroup Tank">
-          <div class="card l-red" style="display:flex; align-items:center;">
-            <div class="tag-sm" style="margin:0; color:var(--muted); line-height:1.4;">OSTFLANKE LIVE:<br>NATO-Battlegroup in Lettland</div>
-          </div>
-        </div>
+      <div class="hair st d3"></div>
+      <div class="st d3">
+        <div class="flag-head"><svg class="flag" viewBox="0 0 3 2" aria-label="Ukraine"><rect width="3" height="1" fill="#0057b7"/><rect y="1" width="3" height="1" fill="#ffd700"/></svg><div class="flag-title red">Ukraine · Partnerland</div></div>
+        <ul class="clean-ul red">
+          <li>Kein NATO-Mitglied → kein Artikel 5</li>
+          <li>Hilfe durch Einzelstaaten (Waffen &amp; Training)</li>
+          <li>Kein direkter Einsatz: Gefahr nuklearer Eskalation</li>
+        </ul>
+      </div>
+      <div class="hair gold st d4"></div>
+      <div class="st d5">
+        <div class="pt-h gold" style="font-size:clamp(14px,1.25vw,20px);">+1.340 km neue Grenze · Finnland (2023) &amp; Schweden (2024)</div>
+        <div class="pt-b">8 multinationale NATO-Kampfverbände sichern die Ostflanke</div>
       </div>
     </div>
-    <div class="footer"><span>INTERNATIONALE KONFLIKTE // ROLLE DER NATO</span><span class="c-red">06 / 09</span></div>
   </section>
 
-  <!-- SLIDE 7: STÄRKEN VS. MILLIARDEN-STREIT -->
+  <!-- SLIDE 7: STÄRKEN VS. KRITIK (CLEAN EDITORIAL SPREAD) -->
   <section class="slide" data-slide="7">
-    <img class="bg-img" src="assets/img_14.jpg" alt="BALTOPS Fleet">
-    <div class="pill amber anim d1">07 // PRO &amp; KONTRA</div>
-    <h1 class="anim d1">Stärken vs. Streit um Milliarden</h1>
-    <div class="grid-3" style="flex:1; align-items: stretch; grid-template-columns: 1fr 0.82fr 1fr;">
-      <div class="card l-green anim d2" style="background:rgba(12,30,38,0.88);">
-        <div class="tag-sm c-green" style="font-size:clamp(12px,1.1vw,16px);">PRO // STÄRKEN</div>
-        <ul class="bullets green" style="margin-top:6%; line-height:1.55;">
-          <li>Verlässlicher Schutz kleinerer Staaten (z. B. Baltikum)</li>
-          <li>75+ Jahre ohne Krieg zwischen NATO-Mitgliedern</li>
-          <li>Geteilte Kosten statt teurer Alleingänge</li>
-          <li>Enge Abstimmung unter Demokratien</li>
+    <div class="solid-glow"></div>
+    <div class="kicker st d1">05 · Bewertung</div>
+    <h1 class="st d1">Stärken und Kritikpunkte</h1>
+    <div class="st d2" style="margin-bottom: 1.2%;">
+      <div style="font-family:var(--head); font-size:clamp(11px,0.9vw,13px); letter-spacing:0.12em; color:var(--gold); font-weight:700;">ZIELKONFLIKT: SICHERHEIT VS. HAUSHALT</div>
+      <div style="font-family:var(--head); font-size:clamp(16px,1.65vw,26px); font-weight:700; margin-top:4px;">2-%-Ziel &amp; Debatte bis 5 % des BIP – mehr für Verteidigung oder für Schulen, Klima &amp; Kliniken?</div>
+    </div>
+    <div class="hair st d2"></div>
+    <div class="spread">
+      <div class="st d3">
+        <div class="col-h gold">Stärken</div>
+        <ul class="clean-ul" style="line-height:1.65;">
+          <li>Schutz kleinerer Staaten (z. B. Baltikum)</li>
+          <li>Seit 1949 kein militärischer Angriff auf NATO-Gebiet in Europa</li>
+          <li>Geteilte Verteidigungskosten statt teurer Alleingänge</li>
+          <li>Enge politische &amp; militärische Abstimmung von 32 Staaten</li>
         </ul>
       </div>
-      <div class="stack anim d4">
-        <div style="flex:1.15; min-height:0;"><img class="photo-frame amber-b" src="assets/img_15.jpg" alt="Defense vs Schools Seesaw"></div>
-        <div class="card l-amber" style="flex:0.85; background:rgba(30,22,14,0.9);">
-          <div class="tag-sm c-amber">DAS MILLIARDEN-DILEMMA</div>
-          <div style="font-size:clamp(12px,1.1vw,17px); line-height:1.38;">
-            <strong>2 % → bis 5 % vom BIP?</strong><br>
-            <span style="color:var(--muted);">Fehlt das Geld dann für Schulen, Klimaschutz &amp; Kliniken?</span>
-          </div>
-        </div>
-      </div>
-      <div class="card l-red anim d3" style="background:rgba(36,16,22,0.88);">
-        <div class="tag-sm c-red" style="font-size:clamp(12px,1.1vw,16px);">KONTRA // KRITIK</div>
-        <ul class="bullets red" style="margin-top:6%; line-height:1.55;">
-          <li>Stark steigende Rüstungsausgaben (2%- bis 5%-Debatte)</li>
-          <li>Große Abhängigkeit Europas von den USA</li>
-          <li>Risiko von neuem Wettrüsten &amp; Blockbildung</li>
-          <li>Umstrittene Einsätze (z. B. Kosovo ohne UN-Mandat)</li>
+      <div class="v-axis"></div>
+      <div class="st d4">
+        <div class="col-h red">Kritikpunkte</div>
+        <ul class="clean-ul red" style="line-height:1.65;">
+          <li>Stark steigende Rüstungsausgaben (2-%- bis 5-%-Debatte)</li>
+          <li>Hohe militärische Abhängigkeit Europas von den USA</li>
+          <li>Kritik an Osterweiterung, Blockbildung &amp; neuem Wettrüsten</li>
+          <li>Umstrittene Einsätze (z. B. Kosovo 1999 ohne UN-Mandat)</li>
         </ul>
       </div>
     </div>
-    <div class="footer"><span>INTERNATIONALE KONFLIKTE // ROLLE DER NATO</span><span class="c-amber">07 / 09</span></div>
   </section>
 
-  <!-- SLIDE 8: FAZIT & INTERAKTIVES LIVE-VOTING -->
+  <!-- SLIDE 8: FAZIT & DISKUSSIONSFRAGE (LIVE 2-CAMP POLL) -->
   <section class="slide" data-slide="8">
-    <img class="bg-img" src="assets/img_16.jpg" alt="Europe Night Space">
-    <div class="pill red anim d1">08 // FAZIT &amp; LIVE-ABSTIMMUNG</div>
-    <h1 class="anim d1">Fazit &amp; Eure Meinung – Handzeichen!</h1>
-    <div style="display:grid; grid-template-columns: 1fr 1fr; gap: 2.2%; flex: 0 0 auto; margin-bottom: 2.2%;">
-      <div class="card l-cyan anim d2">
-        <div class="tag-sm c-cyan">FAZIT // ANTWORT AUF DIE LEITFRAGE</div>
-        <ul class="bullets">
-          <li>Heute wieder starkes Schutz- &amp; Abschreckungsbündnis</li>
-          <li>Aktiv zu Land, zur See &amp; im Cyberraum</li>
-        </ul>
+    <img class="photo-bg" src="https://cdn.jsdelivr.net/gh/BogdanARKO/nato-praesentation@main/assets/v2_tank.jpg" alt="NATO Ostflanke Battlegroup">
+    <div class="scrim debate"></div>
+    <div class="kicker st d1">06 · Fazit &amp; Diskussionsfrage</div>
+    <div class="st d2" style="max-width:74%; font-size:clamp(13px,1.2vw,19px); color:var(--muted); line-height:1.45;">
+      <strong style="color:var(--white);">Fazit:</strong> Die NATO schützt ihre 32 Mitglieder zu Land, See, Luft und im Cyberraum – bleibt aber im Spannungsfeld aus Sicherheit, hohen Kosten und Eskalationsrisiko.
+    </div>
+    <div class="gold-rule"></div>
+    <div class="debate-q st d3">
+      „Sichert die NATO heute vor allem den <em>Frieden</em> – oder verschärft sie auch internationale <em class="b">Spannungen</em>?“
+    </div>
+    <div class="poll-row st d4">
+      <div class="poll-col" onclick="vote('a')">
+        <div class="poll-top">
+          <span class="poll-lbl" style="color:var(--gold);">A · HAND HOCH (KLICK)</span>
+          <span class="poll-cnt" style="color:var(--gold);" id="va">0</span>
+        </div>
+        <div class="poll-txt">Sichert vor allem den Frieden</div>
+        <div class="poll-track"><div class="poll-fill" id="ba" style="background:var(--gold);"></div></div>
       </div>
-      <div class="card l-amber anim d3">
-        <div class="tag-sm c-amber">ZENTRALES SPANNUNGSFELD</div>
-        <ul class="bullets amber">
-          <li>Mehr Sicherheit vs. Milliardenkosten</li>
-          <li>Schutzschild vs. Risiko neuer Eskalation</li>
-        </ul>
+      <div class="poll-col b" onclick="vote('b')">
+        <div class="poll-top">
+          <span class="poll-lbl" style="color:var(--crimson);">B · HAND HOCH (KLICK)</span>
+          <span class="poll-cnt" style="color:var(--crimson);" id="vb">0</span>
+        </div>
+        <div class="poll-txt">Verschärft eher internationale Spannungen</div>
+        <div class="poll-track"><div class="poll-fill" id="bb" style="background:var(--crimson);"></div></div>
       </div>
     </div>
-    <div class="card l-red anim d4" style="flex:1; background:rgba(10,22,44,0.92); display:flex; flex-direction:column; justify-content:center;">
-      <div class="pill red" style="background:var(--red); color:#fff; margin-bottom:1.4%;">KLASSEN-ABSTIMMUNG // KLICK ZUM ZÄHLEN!</div>
-      <div style="font-family:var(--serif); font-size:clamp(20px,2.35vw,36px); font-weight:700; line-height:1.22;">
-        „Sichert die NATO heute vor allem den Frieden –<br>oder verschärft sie auch internationale Spannungen?“
-      </div>
-      <div class="poll-grid">
-        <button class="poll-btn" onclick="vote('a')" style="border-left:4px solid var(--green);">
-          <div class="tag-sm c-green" style="margin:0;">HAND HOCH A · <span id="va">0</span> Stimmen</div>
-          <div style="font-size:clamp(11px,1vw,15px); margin-top:4px;">Sichert vor allem den Frieden</div>
-          <div class="poll-bar-wrap"><div class="poll-bar" id="ba" style="background:var(--green);"></div></div>
-        </button>
-        <button class="poll-btn" onclick="vote('b')" style="border-left:4px solid var(--red);">
-          <div class="tag-sm c-red" style="margin:0;">HAND HOCH B · <span id="vb">0</span> Stimmen</div>
-          <div style="font-size:clamp(11px,1vw,15px); margin-top:4px;">Verschärft eher Spannungen</div>
-          <div class="poll-bar-wrap"><div class="poll-bar" id="bb" style="background:var(--red);"></div></div>
-        </button>
-        <button class="poll-btn" onclick="vote('c')" style="border-left:4px solid var(--amber);">
-          <div class="tag-sm c-amber" style="margin:0;">HAND HOCH C · <span id="vc">0</span> Stimmen</div>
-          <div style="font-size:clamp(11px,1vw,15px); margin-top:4px;">Beides / Unentschieden</div>
-          <div class="poll-bar-wrap"><div class="poll-bar" id="bc" style="background:var(--amber);"></div></div>
-        </button>
-      </div>
-    </div>
-    <div class="footer"><span>INTERNATIONALE KONFLIKTE // ROLLE DER NATO</span><span class="c-red">08 / 09</span></div>
+    <button class="reset-link st d4" onclick="resetVote()">Stimmen zurücksetzen</button>
   </section>
 
   <!-- SLIDE 9: QUELLEN -->
   <section class="slide" data-slide="9">
-    <img class="bg-img" src="assets/img_17.jpg" alt="Council Sources">
-    <div class="pill anim d1">09 // QUELLEN &amp; BILDNACHWEIS</div>
-    <h1 class="anim d1">Quellen</h1>
-    <div class="stack" style="flex:1; justify-content:space-between;">
-      <div class="card l-cyan anim d2" style="display:flex; gap:16px; align-items:center;">
-        <div class="tag-sm c-cyan" style="font-size:clamp(16px,1.5vw,24px); margin:0;">01</div>
-        <div><div class="serif-sub" style="margin:0;">Bundeszentrale für politische Bildung (bpb)</div><div style="color:var(--muted); font-size:clamp(11px,1vw,15px);">Dossier „NATO – Nordatlantikpakt“ · Artikel 4 &amp; 5 (bpb.de)</div></div>
-      </div>
-      <div class="card l-cyan anim d3" style="display:flex; gap:16px; align-items:center;">
-        <div class="tag-sm c-cyan" style="font-size:clamp(16px,1.5vw,24px); margin:0;">02</div>
-        <div><div class="serif-sub" style="margin:0;">NATO – Offizielle Website</div><div style="color:var(--muted); font-size:clamp(11px,1vw,15px);">„What is NATO?“ · Strategisches Konzept · Air Policing (nato.int)</div></div>
-      </div>
-      <div class="card l-cyan anim d4" style="display:flex; gap:16px; align-items:center;">
-        <div class="tag-sm c-cyan" style="font-size:clamp(16px,1.5vw,24px); margin:0;">03</div>
-        <div><div class="serif-sub" style="margin:0;">Auswärtiges Amt &amp; BMVg</div><div style="color:var(--muted); font-size:clamp(11px,1vw,15px);">Sicherheit im Bündnis · Hybride Bedrohungen &amp; „Baltic Sentry“ (auswaertiges-amt.de / bmvg.de)</div></div>
-      </div>
-      <div class="card l-cyan anim d5" style="display:flex; gap:16px; align-items:center;">
-        <div class="tag-sm c-cyan" style="font-size:clamp(16px,1.5vw,24px); margin:0;">04</div>
-        <div><div class="serif-sub" style="margin:0;">Leibniz-Institut für Friedens- und Konfliktforschung (PRIF)</div><div style="color:var(--muted); font-size:clamp(11px,1vw,15px);">Kritische Analysen zu internationalen Konflikten &amp; Rüstung (prif.org)</div></div>
-      </div>
-      <div class="card l-amber anim d6" style="display:flex; gap:16px; align-items:center;">
-        <div class="tag-sm c-amber" style="font-size:clamp(16px,1.5vw,24px); margin:0;">05</div>
-        <div><div class="serif-sub" style="margin:0;">Bildnachweise</div><div style="color:var(--muted); font-size:clamp(11px,1vw,15px);">Offizielle Fotos via Wikimedia Commons (NATO / Deutsche Marine / Luftwaffe / US Navy) &amp; redaktionelle Grafiken</div></div>
-      </div>
+    <div class="solid-glow"></div>
+    <svg class="compass-wm" viewBox="0 0 400 400" aria-hidden="true">
+  <circle cx="200" cy="200" r="145" fill="none" stroke="rgba(245,247,250,0.06)" stroke-width="2"/>
+  <circle cx="200" cy="200" r="88" fill="none" stroke="rgba(245,247,250,0.05)" stroke-width="1.5"/>
+  <polygon points="200,15 228,172 385,200 228,228 200,385 172,228 15,200 172,172" fill="none" stroke="rgba(246,197,100,0.12)" stroke-width="2"/>
+  <line x1="200" y1="0" x2="200" y2="400" stroke="rgba(245,247,250,0.04)" stroke-width="1"/>
+  <line x1="0" y1="200" x2="400" y2="200" stroke="rgba(245,247,250,0.04)" stroke-width="1"/>
+</svg>
+    <div class="kicker st d1">Nachweise · Stand: 2026</div>
+    <h1 class="st d1">Quellen</h1>
+    <div class="list-clean wide">
+      <div class="row-item st d1"><div class="row-num">01</div><a class="src-link" href="https://www.bpb.de/themen/internationale-organisationen/nato/" target="_blank" rel="noopener">Bundeszentrale für politische Bildung (bpb) – Dossier „NATO“ (Artikel 4 &amp; 5)</a></div>
+      <div class="row-item st d2"><div class="row-num">02</div><a class="src-link" href="https://www.nato.int/" target="_blank" rel="noopener">NATO (Offizielle Website) – Mitgliedstaaten, Artikel 5 &amp; Air Policing</a></div>
+      <div class="row-item st d3"><div class="row-num">03</div><a class="src-link" href="https://www.auswaertiges-amt.de/de/aussenpolitik/sicherheitspolitik/nato" target="_blank" rel="noopener">Auswärtiges Amt – Die NATO: Sicherheit im Bündnis</a></div>
+      <div class="row-item st d4"><div class="row-num">04</div><a class="src-link" href="https://www.bmvg.de/de/themen/sicherheitspolitik/buendnis-und-kooperationen/nato" target="_blank" rel="noopener">Bundesministerium der Verteidigung (BMVg) – Ostflanke &amp; „Baltic Sentry“</a></div>
+      <div class="row-item st d5"><div class="row-num">05</div><a class="src-link" href="https://www.prif.org/" target="_blank" rel="noopener">Leibniz-Institut für Friedens- und Konfliktforschung (PRIF) – Konfliktanalysen</a></div>
+      <div class="row-item st d6"><div class="row-num">06</div><a class="src-link" href="https://commons.wikimedia.org/" target="_blank" rel="noopener">Bildnachweise – Offizielle Fotos via Wikimedia Commons (NATO, Deutsche Marine, Luftwaffe, US Navy)</a></div>
     </div>
-    <div class="footer"><span>VIELEN DANK FÜR EURE AUFMERKSAMKEIT!</span><span class="c-cyan">09 / 09</span></div>
   </section>
-</div>
-</div>
 
-<div class="hud">
-  <button onclick="prev()">◀ Zurück</button>
-  <button onclick="next()">Weiter ▶</button>
-  <button onclick="toggleFS()">⛶ Vollbild</button>
+  <!-- UNIFIED CLEAN BOTTOM CHROME -->
+  <div class="chrome">
+    <span id="footLeft">Internationale Konflikte · NATO</span>
+    <div class="chrome-right">
+      <span class="page-ind" id="pageInd">01 / 09</span>
+      <button class="nav-btn" onclick="prev()" title="Zurück (←)">‹</button>
+      <button class="nav-btn" onclick="next()" title="Weiter (→)">›</button>
+      <button class="nav-btn" onclick="toggleFS()" title="Vollbild (F)">⛶</button>
+    </div>
+  </div>
+</div>
 </div>
 
 <script>
   const slides = Array.from(document.querySelectorAll('.slide'));
+  const prog = document.getElementById('progress');
+  const pageInd = document.getElementById('pageInd');
+  const footLeft = document.getElementById('footLeft');
   let cur = 0;
-  function animateCounters(slide) {
-    slide.querySelectorAll('[data-count]').forEach(el => {
-      const target = parseInt(el.dataset.count, 10);
-      const suffix = el.dataset.suffix || '';
-      const useDot = el.dataset.dot === '1';
-      let start = null;
-      const dur = 950;
-      function step(ts) {
-        if (!start) start = ts;
-        const p = Math.min(1, (ts - start) / dur);
-        const val = Math.round(target * (1 - Math.pow(1 - p, 3)));
-        const fmt = useDot ? val.toLocaleString('de-DE') : String(val);
-        el.textContent = fmt + suffix;
-        if (p < 1) requestAnimationFrame(step);
-      }
-      requestAnimationFrame(step);
-    });
-  }
+
   function go(idx) {
     if (idx < 0 || idx >= slides.length) return;
-    slides.forEach((s, i) => {
-      s.classList.remove('active', 'prev');
-      if (i < idx) s.classList.add('prev');
-    });
+    slides.forEach(s => s.classList.remove('active'));
     cur = idx;
     slides[cur].classList.add('active');
-    animateCounters(slides[cur]);
+    prog.style.width = ((cur + 1) / slides.length * 100) + '%';
+    pageInd.textContent = '0' + (cur + 1) + ' / 0' + slides.length;
+    footLeft.textContent = cur === 8 ? 'Vielen Dank für eure Aufmerksamkeit' : 'Internationale Konflikte · NATO';
   }
   function next() { go(cur + 1); }
   function prev() { go(cur - 1); }
@@ -606,16 +551,17 @@
     if (e.key === 'f' || e.key === 'F') toggleFS();
     if (e.key >= '1' && e.key <= '9') go(parseInt(e.key, 10) - 1);
   });
-  const votes = { a: 0, b: 0, c: 0 };
-  function vote(k) {
-    votes[k]++;
-    const tot = Math.max(1, votes.a + votes.b + votes.c);
-    ['a','b','c'].forEach(x => {
-      document.getElementById('v' + x).textContent = votes[x];
-      document.getElementById('b' + x).style.width = Math.round(votes[x] * 100 / tot) + '%';
-    });
+  const votes = { a: 0, b: 0 };
+  function updatePoll() {
+    const tot = Math.max(1, votes.a + votes.b);
+    document.getElementById('va').textContent = votes.a;
+    document.getElementById('vb').textContent = votes.b;
+    document.getElementById('ba').style.width = (votes.a ? Math.round(votes.a * 100 / tot) : 0) + '%';
+    document.getElementById('bb').style.width = (votes.b ? Math.round(votes.b * 100 / tot) : 0) + '%';
   }
-  // Allow URL hash #slide=N for screenshot preview
+  function vote(k) { votes[k]++; updatePoll(); }
+  function resetVote() { votes.a = 0; votes.b = 0; updatePoll(); }
+
   const m = location.hash.match(/slide=(\d+)/);
   if (m) go(parseInt(m[1], 10) - 1);
 </script>
